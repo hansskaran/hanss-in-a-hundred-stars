@@ -51,6 +51,22 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     if (v > 0) setMuted(false);
   }, []);
 
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.preload = "auto";
+    void audio.play().catch(() => {
+      // Browsers may block audible autoplay. Start on the visitor's first interaction.
+      const start = () => {
+        void audio.play().catch(() => undefined);
+        window.removeEventListener("pointerdown", start);
+        window.removeEventListener("keydown", start);
+      };
+      window.addEventListener("pointerdown", start, { once: true });
+      window.addEventListener("keydown", start, { once: true });
+    });
+  }, []);
+
   const value = useMemo(
     () => ({ playing, muted, volume, play, toggle, toggleMute, setVolume }),
     [playing, muted, volume, play, toggle, toggleMute, setVolume],
@@ -63,7 +79,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         ref={audioRef}
         src={music.src}
         loop
-        preload="none"
+        preload="auto"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />

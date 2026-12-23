@@ -153,7 +153,7 @@ function RootComponent() {
           />
           <motion.main
             key={pathname}
-            className="relative min-h-svh overflow-x-clip pb-28 pt-20"
+            className="relative min-h-svh overflow-x-clip pt-20"
             initial={isFirst ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}

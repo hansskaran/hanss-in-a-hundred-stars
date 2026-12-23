@@ -2,7 +2,6 @@ import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { FloatingPetals, Moon } from "@/components/universe/Atmosphere";
-import { useMusic } from "@/components/universe/Music";
 import { opening } from "@/content/site";
 import { pageHead } from "@/lib/seo";
 
@@ -19,12 +18,10 @@ const line = (delay: number) => ({
 
 function Index() {
   const navigate = useNavigate();
-  const music = useMusic();
   const [leaving, setLeaving] = useState(false);
 
   const open = () => {
     if (leaving) return;
-    music.play();
     setLeaving(true);
     window.setTimeout(() => void navigate({ to: "/birthday" }), 1100);
   };

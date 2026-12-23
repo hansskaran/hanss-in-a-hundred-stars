@@ -18,13 +18,13 @@ function MemoriesPage() {
       {/* Layered polaroids */}
       <motion.section className="relative mx-auto h-[25.5rem] w-full max-w-sm sm:h-[30rem]" {...rise} aria-label="Scrapbook">
         <div className="absolute left-0 top-6 w-[54%]">
-          <PhotoFrame photo={photos.timeless} onOpen={lightbox.open} rotate={-6} priority />
+          <PhotoFrame photo={photos.oldMemory} onOpen={lightbox.open} rotate={-6} priority />
         </div>
         <div className="absolute right-0 top-0 w-[54%]">
           <PhotoFrame photo={photos.nightSparkle} onOpen={lightbox.open} rotate={5} priority />
         </div>
         <div className="absolute bottom-0 left-1/2 w-[56%] -translate-x-1/2">
-          <PhotoFrame photo={photos.pink} onOpen={lightbox.open} rotate={-2} />
+          <PhotoFrame photo={photos.peachPortrait} onOpen={lightbox.open} rotate={-2} />
         </div>
         <span aria-hidden="true" className="absolute left-[44%] top-1 h-6 w-16 -rotate-6 bg-gold/40 backdrop-blur-sm" />
       </motion.section>
@@ -33,7 +33,7 @@ function MemoriesPage() {
       {/* Vintage cards */}
       <section className="mt-14 grid grid-cols-2 gap-3 sm:gap-5">
         <motion.div className="pt-8" {...rise}>
-          <PhotoFrame photo={photos.sweetJoys} onOpen={lightbox.open} variant="vintage" aspect="3 / 4" />
+          <PhotoFrame photo={photos.happyMoment} onOpen={lightbox.open} variant="vintage" aspect="3 / 4" />
         </motion.div>
         <motion.div {...rise}>
           <PhotoFrame photo={photos.nightLights} onOpen={lightbox.open} variant="vintage" aspect="3 / 4" />

@@ -26,7 +26,24 @@ function Index() {
   return (
     <section className="relative mx-auto flex min-h-[calc(100svh-8rem)] w-full max-w-2xl flex-col items-center justify-center px-6 py-10 text-center">
       <FloatingPetals count={14} />
-      <Moon className="right-[8%] top-0 h-20 w-20 sm:h-28 sm:w-28" />
+      <Moon className="bottom-[8%] left-[5%] h-16 w-16 opacity-80 sm:bottom-[10%] sm:left-[9%] sm:h-24 sm:w-24" />
+
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        {[
+          ["8%", "14%", "0s"], ["18%", "72%", "1.1s"], ["31%", "9%", "2.2s"],
+          ["76%", "17%", "0.7s"], ["89%", "38%", "1.8s"], ["82%", "78%", "2.7s"],
+          ["12%", "48%", "1.5s"], ["67%", "88%", "0.4s"], ["94%", "11%", "2.4s"],
+          ["43%", "82%", "1.3s"], ["57%", "12%", "0.9s"], ["5%", "88%", "2s"],
+        ].map(([left, top, delay], index) => (
+          <motion.span
+            key={index}
+            className="absolute block rounded-full bg-ivory shadow-[0_0_10px_2px_rgba(238,224,255,0.55)]"
+            style={{ left, top, width: index % 3 === 0 ? 3 : 2, height: index % 3 === 0 ? 3 : 2 }}
+            animate={{ opacity: [0.2, 1, 0.35, 0.9, 0.2], scale: [0.7, 1.5, 0.8, 1.25, 0.7] }}
+            transition={{ duration: 3.2 + (index % 4) * 0.55, delay: Number.parseFloat(delay), repeat: Infinity, ease: "easeInOut" }}
+          />
+        ))}
+      </div>
 
       <motion.p
         className="font-display text-xl italic tracking-wide text-lavender sm:text-2xl"

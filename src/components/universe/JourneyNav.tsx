@@ -3,7 +3,6 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { Home, Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { journey, journeyIndex } from "@/content/site";
-import { MusicControl } from "./Music";
 
 export function JourneyNav() {
   const pathname = useLocation({ select: (l) => l.pathname });
@@ -13,7 +12,7 @@ export function JourneyNav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-[max(0.6rem,env(safe-area-inset-top))]">
-      <div className="glass mx-auto grid max-w-3xl grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-2 rounded-full px-2 py-1.5">
+      <div className="glass mx-auto grid max-w-3xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-full px-2 py-1.5">
         <Link to="/" aria-label="Home" className="flex h-9 w-9 items-center justify-center rounded-full text-gold hover:bg-accent">
           <Home className="h-4 w-4" />
         </Link>
@@ -24,7 +23,6 @@ export function JourneyNav() {
           <span className="mx-2 opacity-40">·</span>
           <span className="text-ivory">{current.short}</span>
         </p>
-        <MusicControl />
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger aria-label="Open the journey menu" className="flex h-9 w-9 items-center justify-center rounded-full text-gold hover:bg-accent">
             <Menu className="h-4 w-4" />

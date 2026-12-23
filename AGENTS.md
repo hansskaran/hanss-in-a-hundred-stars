@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All visible copy lives in `src/content/site.ts`, photographs in `src/content/photos.ts`, music and ASCII sources in `src/content/media.ts`; pages read from these, so content changes never touch page code.
+- ASCII frame data is stored as CDN JSON assets and fetched in the browser by `AsciiArtFrame`; never inline it in source (server memory) and never alter its characters.
+- Routing is TanStack Router (the stack's fixed router), not React Router; one route file per page of the ten-page journey.
+- Never put `filter` or `transform` animations on the root `<main>`: page-level `position: fixed` layers (lightbox, petals, canvases) rely on the viewport as containing block.

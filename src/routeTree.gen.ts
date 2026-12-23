@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BirthdayRouteImport } from './routes/birthday'
+import { Route as DatesRouteImport } from './routes/dates'
+import { Route as FinaleRouteImport } from './routes/finale'
+import { Route as LetterRouteImport } from './routes/letter'
+import { Route as LittleThingsRouteImport } from './routes/little-things'
+import { Route as MemoriesRouteImport } from './routes/memories'
+import { Route as OurStoryRouteImport } from './routes/our-story'
+import { Route as WishesRouteImport } from './routes/wishes'
+import { Route as WordsRouteImport } from './routes/words'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BirthdayRoute = BirthdayRouteImport.update({
+  id: '/birthday',
+  path: '/birthday',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DatesRoute = DatesRouteImport.update({
+  id: '/dates',
+  path: '/dates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinaleRoute = FinaleRouteImport.update({
+  id: '/finale',
+  path: '/finale',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LetterRoute = LetterRouteImport.update({
+  id: '/letter',
+  path: '/letter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LittleThingsRoute = LittleThingsRouteImport.update({
+  id: '/little-things',
+  path: '/little-things',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MemoriesRoute = MemoriesRouteImport.update({
+  id: '/memories',
+  path: '/memories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurStoryRoute = OurStoryRouteImport.update({
+  id: '/our-story',
+  path: '/our-story',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WishesRoute = WishesRouteImport.update({
+  id: '/wishes',
+  path: '/wishes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WordsRoute = WordsRouteImport.update({
+  id: '/words',
+  path: '/words',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/birthday': typeof BirthdayRoute
+  '/dates': typeof DatesRoute
+  '/finale': typeof FinaleRoute
+  '/letter': typeof LetterRoute
+  '/little-things': typeof LittleThingsRoute
+  '/memories': typeof MemoriesRoute
+  '/our-story': typeof OurStoryRoute
+  '/wishes': typeof WishesRoute
+  '/words': typeof WordsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/birthday': typeof BirthdayRoute
+  '/dates': typeof DatesRoute
+  '/finale': typeof FinaleRoute
+  '/letter': typeof LetterRoute
+  '/little-things': typeof LittleThingsRoute
+  '/memories': typeof MemoriesRoute
+  '/our-story': typeof OurStoryRoute
+  '/wishes': typeof WishesRoute
+  '/words': typeof WordsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/birthday': typeof BirthdayRoute
+  '/dates': typeof DatesRoute
+  '/finale': typeof FinaleRoute
+  '/letter': typeof LetterRoute
+  '/little-things': typeof LittleThingsRoute
+  '/memories': typeof MemoriesRoute
+  '/our-story': typeof OurStoryRoute
+  '/wishes': typeof WishesRoute
+  '/words': typeof WordsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/birthday'
+    | '/dates'
+    | '/finale'
+    | '/letter'
+    | '/little-things'
+    | '/memories'
+    | '/our-story'
+    | '/wishes'
+    | '/words'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/birthday'
+    | '/dates'
+    | '/finale'
+    | '/letter'
+    | '/little-things'
+    | '/memories'
+    | '/our-story'
+    | '/wishes'
+    | '/words'
+  id:
+    | '__root__'
+    | '/'
+    | '/birthday'
+    | '/dates'
+    | '/finale'
+    | '/letter'
+    | '/little-things'
+    | '/memories'
+    | '/our-story'
+    | '/wishes'
+    | '/words'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BirthdayRoute: typeof BirthdayRoute
+  DatesRoute: typeof DatesRoute
+  FinaleRoute: typeof FinaleRoute
+  LetterRoute: typeof LetterRoute
+  LittleThingsRoute: typeof LittleThingsRoute
+  MemoriesRoute: typeof MemoriesRoute
+  OurStoryRoute: typeof OurStoryRoute
+  WishesRoute: typeof WishesRoute
+  WordsRoute: typeof WordsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/birthday': {
+      id: '/birthday'
+      path: '/birthday'
+      fullPath: '/birthday'
+      preLoaderRoute: typeof BirthdayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dates': {
+      id: '/dates'
+      path: '/dates'
+      fullPath: '/dates'
+      preLoaderRoute: typeof DatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finale': {
+      id: '/finale'
+      path: '/finale'
+      fullPath: '/finale'
+      preLoaderRoute: typeof FinaleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/letter': {
+      id: '/letter'
+      path: '/letter'
+      fullPath: '/letter'
+      preLoaderRoute: typeof LetterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/little-things': {
+      id: '/little-things'
+      path: '/little-things'
+      fullPath: '/little-things'
+      preLoaderRoute: typeof LittleThingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/memories': {
+      id: '/memories'
+      path: '/memories'
+      fullPath: '/memories'
+      preLoaderRoute: typeof MemoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-story': {
+      id: '/our-story'
+      path: '/our-story'
+      fullPath: '/our-story'
+      preLoaderRoute: typeof OurStoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wishes': {
+      id: '/wishes'
+      path: '/wishes'
+      fullPath: '/wishes'
+      preLoaderRoute: typeof WishesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/words': {
+      id: '/words'
+      path: '/words'
+      fullPath: '/words'
+      preLoaderRoute: typeof WordsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BirthdayRoute: BirthdayRoute,
+  DatesRoute: DatesRoute,
+  FinaleRoute: FinaleRoute,
+  LetterRoute: LetterRoute,
+  LittleThingsRoute: LittleThingsRoute,
+  MemoriesRoute: MemoriesRoute,
+  OurStoryRoute: OurStoryRoute,
+  WishesRoute: WishesRoute,
+  WordsRoute: WordsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

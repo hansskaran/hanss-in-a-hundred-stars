@@ -8,7 +8,12 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { MotionConfig, motion } from "framer-motion";
+import { useLocation } from "@tanstack/react-router";
+import { Starfield } from "../components/universe/Atmosphere";
+import { JourneyNav } from "../components/universe/JourneyNav";
+import { MusicProvider } from "../components/universe/Music";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -81,14 +86,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "For Hanss — A Universe Made Just for You" },
+      { name: "description", content: "A little birthday universe, made for Hanshika's 19th birthday." },
+      { name: "robots", content: "noindex, nofollow" },
+      { name: "theme-color", content: "#090D20" },
+      { property: "og:title", content: "For Hanss — A Universe Made Just for You" },
+      { property: "og:description", content: "A little birthday universe, made for Hanshika's 19th birthday." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [
       {
@@ -96,6 +101,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -120,11 +131,38 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useLocation({ select: (l) => l.pathname });
+  // The first page arrives already visible; later pages fade in through a midnight veil.
+  const first = useRef(pathname);
+  const isFirst = first.current === pathname;
+  if (!isFirst) first.current = "";
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <MotionConfig reducedMotion="user">
+        <MusicProvider>
+          <Starfield />
+          <JourneyNav />
+          <motion.div
+            key={`veil-${pathname}`}
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-40 bg-midnight"
+            initial={{ opacity: isFirst ? 0 : 1 }}
+            animate={{ opacity: 0 }}
+            transition={{ duration: 1.1, ease: "easeOut" }}
+          />
+          <motion.main
+            key={pathname}
+            className="relative min-h-svh overflow-x-clip pb-28 pt-20"
+            initial={isFirst ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+          </motion.main>
+        </MusicProvider>
+      </MotionConfig>
     </QueryClientProvider>
   );
 }

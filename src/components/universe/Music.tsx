@@ -58,12 +58,13 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     void audio.play().catch(() => {
       // Browsers may block audible autoplay. Start on the visitor's first interaction.
       const start = () => {
+        window.removeEventListener("pointerdown", start, true);
+        window.removeEventListener("keydown", start, true);
         void audio.play().catch(() => undefined);
-        window.removeEventListener("pointerdown", start);
-        window.removeEventListener("keydown", start);
       };
-      window.addEventListener("pointerdown", start, { once: true });
-      window.addEventListener("keydown", start, { once: true });
+      // Audible autoplay is blocked by many mobile browsers until the first tap.
+      window.addEventListener("pointerdown", start, { once: true, capture: true });
+      window.addEventListener("keydown", start, { once: true, capture: true });
     });
   }, []);
 
@@ -79,6 +80,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         ref={audioRef}
         src={music.src}
         loop
+        autoPlay
         preload="auto"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
